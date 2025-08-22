@@ -1,0 +1,33 @@
+/* Example styles for the Netlify Identity button container */
+/* The widget injects its own button/menu here. You might need to inspect the live widget to find more specific selectors. */
+
+div[data-netlify-identity-button] > div > button, /* Common structure for the button */
+div[data-netlify-identity-button] > div > [role="button"], /* Another common structure */
+div[data-netlify-identity-button] > ul /* When it becomes a dropdown menu */ {
+  background-color: #007bff; /* Example: Bootstrap primary blue */
+  color: white;
+  padding: 8px 15px;
+  border-radius: 4px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: sans-serif; /* Or your site's font */
+}
+
+div[data-netlify-identity-button] > div > button:hover,
+div[data-netlify-identity-button] > div > [role="button"]:hover {
+  background-color: #0056b3; /* Darker blue on hover */
+}
+
+/* Styling the modal (example - you'll need to inspect the widget for actual classes) */
+/* .netlify-identity-modal {
+  border: 2px solid #007bff;
+} */
+
+/* .netlify-identity-modal input[type="email"],
+.netlify-identity-modal input[type="password"],
+.netlify-identity-modal button[type="submit"] {
+  font-size: 1rem;
+  padding: 10px;
+  margin-bottom: 10px;
+} */

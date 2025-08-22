@@ -1,0 +1,21 @@
+<div data-netlify-identity-button>Login / Signup</div>
+
+<script type="text/javascript">
+  if (window.netlifyIdentity) {
+    // Handle login
+    window.netlifyIdentity.on('init', user => {
+      if (!user) {
+        window.netlifyIdentity.on('login', () => {
+          // Redirect after login
+          document.location.href = '/'; // Or a specific dashboard page
+        });
+      }
+    });
+
+    // Handle logout
+    window.netlifyIdentity.on('logout', () => {
+      // Redirect after logout
+      document.location.href = '/'; // Redirect to homepage
+    });
+  }
+</script>

@@ -1,0 +1,74 @@
+<div class="protected-content-area" style="display: none;">
+  {{ .Inner }}
+</div>
+
+<script type="text/javascript">
+  (function() {
+    const protectedArea = document.querySelector('.protected-content-area');
+
+    function showContent() {
+      if (protectedArea) {
+        protectedArea.style.display = 'block';
+      }
+    }
+
+    function handleAuth() {
+      if (window.netlifyIdentity) {
+        const user = window.netlifyIdentity.currentUser();
+        if (user) {
+          // User is logged in
+          showContent();
+        } else {
+          // User is not logged in, listen for login event
+          window.netlifyIdentity.on('login', (loggedInUser) => {
+            if (loggedInUser) {
+              showContent();
+              // Optional: specific redirect after login for protected content access
+              // if (window.location.pathname === '/path/to/protected-page/') {
+              //   // No redirect needed if already on page, or handle as desired
+              // }
+            }
+          });
+          // If not logged in and not on a specific login page,
+          // consider redirecting or showing a login message.
+          // For simplicity here, we're just not showing the content.
+          // A redirect might be:
+          // window.location.href = '/?login=true'; // or to a dedicated login page
+          // Or display a message:
+          // if (protectedArea) {
+          //    protectedArea.innerHTML = '<p>Please <a href="#" onclick="netlifyIdentity.open(); return false;">log in</a> to view this content.</p>';
+          //    protectedArea.style.display = 'block';
+          // }
+          console.log('User not logged in. Content hidden.');
+          // Redirect to home if not logged in - more assertive protection
+          // Ensure this doesn't create a loop if home itself is protected or if identity widget is on all pages.
+          // Check if already trying to log in (e.g. via URL parameter) to avoid loops with login page.
+          if (!window.location.hash.includes('invite_token') && !window.location.hash.includes('recovery_token')) {
+             // If you want to redirect, uncomment the line below.
+             // window.location.href = '/#login'; // Triggers identity modal on homepage
+          }
+        }
+      } else {
+        // Netlify Identity not loaded yet, try again
+        console.log('Netlify Identity not ready, retrying...');
+        setTimeout(handleAuth, 100);
+      }
+    }
+
+    // Initial check
+    handleAuth();
+
+    // Listen for logout event to hide content again
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on('logout', () => {
+        if (protectedArea) {
+          protectedArea.style.display = 'none';
+          // protectedArea.innerHTML = '<p>Please <a href="#" onclick="netlifyIdentity.open(); return false;">log in</a> to view this content.</p>';
+          // protectedArea.style.display = 'block';
+           // Redirect to home on logout
+           // window.location.href = '/';
+        }
+      });
+    }
+  })();
+</script>
