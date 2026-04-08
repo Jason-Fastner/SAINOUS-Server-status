@@ -1,0 +1,13 @@
+{
+  "name": "cstate-tests",
+  "version": "1.0.0",
+  "description": "Tests for cState",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}
