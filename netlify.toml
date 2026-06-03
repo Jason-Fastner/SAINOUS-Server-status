@@ -17,6 +17,7 @@
     command = "hugo -b $DEPLOY_PRIME_URL"
 
 [headers]
+    # Reminder: Update the CORS origin below if the baseURL in config.yml changes
     for = ["/*.json", "/*.xml"]
     [headers.values] 
-      Access-Control-Allow-Origin = "*"
+      Access-Control-Allow-Origin = "https://status.sainous.dedatos"
