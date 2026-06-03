@@ -1,0 +1,9 @@
+🔒 Restrict overly permissive CORS policy
+
+🎯 **What:** The previous CORS configuration (`vercel.json` and `netlify.toml`) allowed any origin (`*`) to access the API endpoints and matched all routes in Vercel.
+
+⚠️ **Risk:** A wildcard `Access-Control-Allow-Origin` allows any malicious site to read sensitive data from the API if an authenticated user visits it, potentially leading to cross-origin data exposure. Matching all paths on Vercel could inadvertently expose internal or non-API endpoints to CORS requests.
+
+🛡️ **Solution:**
+- Restricts the `Access-Control-Allow-Origin` to the specific, trusted `baseURL` from `config.yml` (`https://status.sainous.dedatos`) in both `vercel.json` and `netlify.toml`.
+- Updates the Vercel source matching regex from `/(.*)` to `/(.*)\\.(json|xml)` to strictly limit CORS headers to JSON and XML data files, mirroring the existing Netlify behavior.

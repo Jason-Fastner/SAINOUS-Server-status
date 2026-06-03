@@ -18,5 +18,6 @@
 
 [headers]
     for = ["/*.json", "/*.xml"]
-    [headers.values] 
-      Access-Control-Allow-Origin = "*"
+    [headers.values]
+      # Note: Make sure Access-Control-Allow-Origin matches baseURL in config.yml if it changes.
+      Access-Control-Allow-Origin = "https://status.sainous.dedatos"
